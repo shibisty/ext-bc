@@ -24,6 +24,17 @@ export type PinToToolbar = "off" | "on";
 /** Whether the search box still holds the query the next time it is opened. */
 export type RememberSearch = "remember" | "reset";
 
+// ---------- accessibility ----------
+
+/** How large the interface text is drawn. */
+export type TextScale = "normal" | "large" | "largest";
+/** Whether colours are pushed apart for legibility. */
+export type Contrast = "normal" | "high";
+/** Whether the interface animates at all. */
+export type Motion = "system" | "reduced";
+/** Whether the focus outline is drawn for the mouse too, not just the keyboard. */
+export type FocusRings = "auto" | "always";
+
 export interface Preferences {
   openTrigger: OpenTrigger;
   openTarget: OpenTarget;
@@ -33,6 +44,10 @@ export interface Preferences {
   titleLines: TitleLines;
   pinToToolbar: PinToToolbar;
   rememberSearch: RememberSearch;
+  textScale: TextScale;
+  contrast: Contrast;
+  motion: Motion;
+  focusRings: FocusRings;
 }
 
 export const DEFAULT_PREFERENCES: Preferences = {
@@ -44,6 +59,12 @@ export const DEFAULT_PREFERENCES: Preferences = {
   titleLines: "one",
   pinToToolbar: "off",
   rememberSearch: "remember",
+  textScale: "normal",
+  contrast: "normal",
+  // "system" rather than "full": the browser already knows whether the user
+  // asked for less motion, and overriding that by default would ignore them.
+  motion: "system",
+  focusRings: "auto",
 };
 
 const STORAGE_KEYS: Record<keyof Preferences, string> = {
@@ -55,6 +76,10 @@ const STORAGE_KEYS: Record<keyof Preferences, string> = {
   titleLines: "bscTitleLines",
   pinToToolbar: "bscPinToToolbar",
   rememberSearch: "bscRememberSearch",
+  textScale: "bscTextScale",
+  contrast: "bscContrast",
+  motion: "bscMotion",
+  focusRings: "bscFocusRings",
 };
 
 const ALLOWED: Record<keyof Preferences, readonly string[]> = {
@@ -66,6 +91,10 @@ const ALLOWED: Record<keyof Preferences, readonly string[]> = {
   titleLines: ["one", "two"],
   pinToToolbar: ["off", "on"],
   rememberSearch: ["remember", "reset"],
+  textScale: ["normal", "large", "largest"],
+  contrast: ["normal", "high"],
+  motion: ["system", "reduced"],
+  focusRings: ["auto", "always"],
 };
 
 /** Narrows a stored string back to its preference type, or the default. */
@@ -100,6 +129,10 @@ export function loadPreferences(): Preferences {
     titleLines: coerce("titleLines", read("titleLines")),
     pinToToolbar: coerce("pinToToolbar", read("pinToToolbar")),
     rememberSearch: coerce("rememberSearch", read("rememberSearch")),
+    textScale: coerce("textScale", read("textScale")),
+    contrast: coerce("contrast", read("contrast")),
+    motion: coerce("motion", read("motion")),
+    focusRings: coerce("focusRings", read("focusRings")),
   };
   return current;
 }
@@ -121,4 +154,20 @@ export function applyDisplayPreferences(prefs: Preferences = current): void {
   document.body.classList.toggle("rows-title-only", prefs.rowDetail === "title");
   document.body.classList.toggle("actions-menu-only", prefs.rowActions === "menu");
   document.body.classList.toggle("titles-two-lines", prefs.titleLines === "two");
+  applyAccessibility(prefs);
+}
+
+/**
+ * The accessibility choices are pure CSS as well: a text scale the stylesheet
+ * multiplies every size by, a higher-contrast palette, motion that can be
+ * switched off outright, and a focus outline that can be made unconditional
+ * rather than keyboard-only.
+ */
+export function applyAccessibility(prefs: Preferences = current): void {
+  const body = document.body;
+  body.classList.toggle("a11y-text-large", prefs.textScale === "large");
+  body.classList.toggle("a11y-text-largest", prefs.textScale === "largest");
+  body.classList.toggle("a11y-contrast", prefs.contrast === "high");
+  body.classList.toggle("a11y-reduced-motion", prefs.motion === "reduced");
+  body.classList.toggle("a11y-focus-always", prefs.focusRings === "always");
 }

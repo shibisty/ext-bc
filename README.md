@@ -35,6 +35,8 @@ repo/
 │   │   ├── resize.ts      # drag-to-resize with a remembered height
 │   │   ├── scroll.ts      # remembered scroll position, reset on search
 │   │   ├── side-panel.ts  # opens the panel and closes the popup behind it
+│   │   ├── settings-view.ts # opening/closing the settings screen
+│   │   ├── tour.ts        # the first-run walk around the window
 │   │   ├── notice.ts      # transient footer messages
 │   │   └── render/        # list, tree, row, skeleton, lazy loading
 │   ├── ui/
@@ -120,6 +122,49 @@ URL is never mistaken for a healthy one.
 
 When checking is switched off entirely (interval = *Disabled*), the status
 section disappears from every row rather than showing a stale code.
+
+## Accessibility
+
+The first group in the settings, and the first thing a new install is shown:
+
+| Setting | Choices | Default |
+|---|---|---|
+| Text size | normal / large / largest | normal |
+| Contrast | normal / high | normal |
+| Motion | follow the system / no animation | follow the system |
+| Focus outline | keyboard only / always | keyboard only |
+
+Text size is one multiplier, `--text-scale`, that every `font-size` in the
+stylesheet is written against (`calc(13px * var(--text-scale))`) — the layout
+keeps its proportions, and a size added later scales without anyone having to
+remember to handle it. At the largest setting the settings rows stack, label
+over control, because a label and a 175px select stop fitting side by side.
+
+High contrast swaps the palette for one tuned for separation rather than
+comfort, in both themes, and gives rows, tabs and buttons a 2px border — in the
+light high-contrast palette the card background is the same white as the page,
+so the border is what makes a row a row.
+
+Motion follows `prefers-reduced-motion` without being asked; the setting is
+for people whose system carries no such preference. Keyboard focus is always
+outlined (`:focus-visible`); "always" draws the same outline for the mouse.
+
+## The first-run tour
+
+On the first open — tracked by `uiTourSeen` in extension storage, so once per
+install rather than once per view — the popup opens the settings on the
+accessibility group and walks six steps: the accessibility choices, the
+Bookmarks/Archive tabs, the search box, the status badge (and what a four-letter
+marker means), the row buttons, and the gear. Later steps close the settings and
+point at the real list.
+
+A spotlight cuts a hole in a full-window shadow — one element, so there is no
+seam to misalign — and the text box goes below what it describes, or above it
+when the popup is too short. Escape or **Skip** ends it, the arrow keys move
+between steps, and either way it counts as seen. **Show the tour again** in the
+settings replays it. A step whose element is not on screen yet (no bookmarks, so
+no row) still shows its text, centred: the explanation is useful before there is
+anything to look at.
 
 ## Settings
 

@@ -52,6 +52,43 @@
   <section id="settingsView" class="settings-view" hidden>
     <h2 class="settings-title" data-i18n="settingsTitle">Settings</h2>
 
+    <h3 class="settings-group" data-i18n="settingsAccessibility">Accessibility</h3>
+
+    <div class="settings-row">
+      <label data-i18n="settingTextScale">Text size</label>
+      <select id="textScaleSelect">
+        <option value="normal" data-i18n="textScaleNormal">Normal</option>
+        <option value="large" data-i18n="textScaleLarge">Large</option>
+        <option value="largest" data-i18n="textScaleLargest">Largest</option>
+      </select>
+    </div>
+
+    <div class="settings-row">
+      <label data-i18n="settingContrast">Contrast</label>
+      <select id="contrastSelect">
+        <option value="normal" data-i18n="contrastNormal">Normal</option>
+        <option value="high" data-i18n="contrastHigh">High</option>
+      </select>
+    </div>
+
+    <div class="settings-row">
+      <label data-i18n="settingMotion">Motion</label>
+      <select id="motionSelect">
+        <option value="system" data-i18n="motionSystem">Follow the system</option>
+        <option value="reduced" data-i18n="motionReduced">No animation</option>
+      </select>
+    </div>
+
+    <div class="settings-row">
+      <label data-i18n="settingFocusRings">Focus outline</label>
+      <select id="focusRingsSelect">
+        <option value="auto" data-i18n="focusRingsAuto">Keyboard only</option>
+        <option value="always" data-i18n="focusRingsAlways">Always</option>
+      </select>
+    </div>
+
+    <h3 class="settings-group" data-i18n="settingsGeneral">General</h3>
+
     <div class="settings-row">
       <label data-i18n="settingLanguage">Language</label>
       <select id="languageSelect">
@@ -213,6 +250,7 @@
     </div>
 
     <button id="openInTabBtn" class="btn-secondary" data-i18n="settingOpenInTab">Open in a tab (full height)</button>
+    <button id="replayTourBtn" class="btn-secondary" type="button" data-i18n="replayTour">Show the tour again</button>
     <button id="refreshNowBtn" class="btn-secondary" data-i18n="settingRefreshNow">Refresh now</button>
     <button id="closeSettingsBtn" class="btn-secondary" data-i18n="settingBack">← Back</button>
     <div id="versionLabel" class="muted" style="text-align:center; font-size:11px; padding-top:4px;">v0.0.0</div>
@@ -223,6 +261,20 @@
   </footer>
 
   <div id="resizeGrip" class="resize-grip" data-i18n-title="resizeGripTitle" title="Drag to resize · double-click to reset"></div>
+
+  <div id="tour" class="tour" hidden>
+    <div id="tourSpotlight" class="tour-spotlight"></div>
+    <div id="tourBox" class="tour-box" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+      <h2 id="tourTitle" class="tour-title"></h2>
+      <p id="tourText" class="tour-text"></p>
+      <div class="tour-actions">
+        <span id="tourProgress" class="tour-progress"></span>
+        <button id="tourSkipBtn" class="btn-secondary" type="button" data-i18n="tourSkip">Skip</button>
+        <button id="tourBackBtn" class="btn-secondary" type="button" data-i18n="tourBack">Back</button>
+        <button id="tourNextBtn" class="btn-primary" type="button" data-i18n="tourNext">Next</button>
+      </div>
+    </div>
+  </div>
 
   <dialog id="renameDialog" class="rename-dialog">
     <h2 id="renameTitleLabel" class="rename-title" data-i18n="renameTitle">Rename</h2>

@@ -384,5 +384,101 @@
   },
   "rememberSearchReset": {
     "message": "Очищається при відкритті"
+  },
+  "settingsAccessibility": {
+    "message": "Доступність"
+  },
+  "settingsGeneral": {
+    "message": "Основні"
+  },
+  "settingTextScale": {
+    "message": "Розмір тексту"
+  },
+  "textScaleNormal": {
+    "message": "Звичайний"
+  },
+  "textScaleLarge": {
+    "message": "Великий"
+  },
+  "textScaleLargest": {
+    "message": "Найбільший"
+  },
+  "settingContrast": {
+    "message": "Контраст"
+  },
+  "contrastNormal": {
+    "message": "Звичайний"
+  },
+  "contrastHigh": {
+    "message": "Високий"
+  },
+  "settingMotion": {
+    "message": "Анімація"
+  },
+  "motionSystem": {
+    "message": "Як у системі"
+  },
+  "motionReduced": {
+    "message": "Вимкнути"
+  },
+  "settingFocusRings": {
+    "message": "Обведення фокуса"
+  },
+  "focusRingsAuto": {
+    "message": "Лише з клавіатури"
+  },
+  "focusRingsAlways": {
+    "message": "Завжди"
+  },
+  "replayTour": {
+    "message": "Показати тур знову"
+  },
+  "tourSkip": {
+    "message": "Пропустити"
+  },
+  "tourBack": {
+    "message": "Назад"
+  },
+  "tourNext": {
+    "message": "Далі"
+  },
+  "tourDone": {
+    "message": "Готово"
+  },
+  "tourA11yTitle": {
+    "message": "Почніть звідси"
+  },
+  "tourA11yText": {
+    "message": "Розмір тексту, контраст, анімація та обведення фокуса. Налаштуйте спершу їх — далі все читатиметься легше."
+  },
+  "tourTabsTitle": {
+    "message": "Закладки та архів"
+  },
+  "tourTabsText": {
+    "message": "Архів прибирає закладку або цілу теку зі списку та з перевірок. Нічого не видаляється: вона йде на вкладку «Архів» і повертається звідти."
+  },
+  "tourSearchTitle": {
+    "message": "Пошук"
+  },
+  "tourSearchText": {
+    "message": "Шукає за назвою, адресою та кодом відповіді — наберіть 404, щоб побачити биті. Збіги підсвічуються."
+  },
+  "tourStatusTitle": {
+    "message": "Код відповіді"
+  },
+  "tourStatusText": {
+    "message": "Що відповів сайт. Якщо замість коду чотири літери — відповів Cloudflare чи капча, і 200 тут був би неправдою."
+  },
+  "tourRowTitle": {
+    "message": "Що вміє рядок"
+  },
+  "tourRowText": {
+    "message": "Закріпити, вимкнути перевірку, в архів, видалити. Права кнопка миші відкриває те саме плюс перейменування."
+  },
+  "tourSettingsTitle": {
+    "message": "Налаштування"
+  },
+  "tourSettingsText": {
+    "message": "Як часто перевіряти, як відкривати закладку, скільки показувати в рядку — і налаштування доступності, які ви щойно бачили. Шестерня їх же і закриває."
   }
 }

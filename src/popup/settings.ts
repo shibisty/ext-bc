@@ -10,6 +10,7 @@ import { sendMessage } from "../shared/messages";
 import { api } from "../shared/api";
 import { closePopupWindow, dom, isSidePanelContext, isTabContext } from "./dom";
 import {
+  applyAccessibility,
   applyDisplayPreferences,
   coerce,
   loadPreferences,
@@ -17,6 +18,7 @@ import {
   type Preferences,
 } from "./preferences";
 import { currentHeight, setHeight } from "./resize";
+import { closeSettings, toggleSettings } from "./settings-view";
 import { forgetSearch } from "./search";
 import { applyState, rerender } from "./ui-state";
 
@@ -60,31 +62,6 @@ export function localizeStaticMarkup(pref: LocalePref): void {
   });
 }
 
-/**
- * Settings take over the whole view. One body class hides everything that
- * belongs to the list — including the tab bar, which was still on screen and
- * inert, so switching tabs from here appeared to do nothing.
- */
-function openSettings(): void {
-  dom.settingsView.hidden = false;
-  document.body.classList.add("settings-open");
-}
-
-function closeSettings(): void {
-  dom.settingsView.hidden = true;
-  document.body.classList.remove("settings-open");
-}
-
-/**
- * The gear is the way in and the way back out: pressing it again from inside
- * settings returns to the list, which is what pressing an already-active toggle
- * is expected to do.
- */
-function toggleSettings(): void {
-  if (dom.settingsView.hidden) openSettings();
-  else closeSettings();
-}
-
 /** Wires one preference select: reflect the stored value, save on change. */
 function bindPreference<K extends keyof Preferences>(
   select: HTMLSelectElement | null,
@@ -118,6 +95,13 @@ export function applyPreferences(): void {
   bindPreference(dom.rowActionsSelect, "rowActions", () => applyDisplayPreferences());
   bindPreference(dom.titleLinesSelect, "titleLines", () => applyDisplayPreferences());
   bindPreference(dom.pinToToolbarSelect, "pinToToolbar");
+
+  // Accessibility: every one of these takes effect on the spot, so the person
+  // changing it sees what they chose instead of having to reopen the popup.
+  bindPreference(dom.textScaleSelect, "textScale", () => applyAccessibility(loadPreferences()));
+  bindPreference(dom.contrastSelect, "contrast", () => applyAccessibility(loadPreferences()));
+  bindPreference(dom.motionSelect, "motion", () => applyAccessibility(loadPreferences()));
+  bindPreference(dom.focusRingsSelect, "focusRings", () => applyAccessibility(loadPreferences()));
   // Switching to "clears on each open" throws away what is already stored, so
   // the old query cannot come back if the setting is switched again.
   bindPreference(dom.rememberSearchSelect, "rememberSearch", () => {

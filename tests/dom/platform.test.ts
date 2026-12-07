@@ -86,7 +86,9 @@ describe("Android layout", () => {
 
   it("sizes touch targets for a finger", () => {
     expect(POPUP_CSS).toMatch(/body\.android-mode \.row-btn \{[^}]*width: 34px/);
-    expect(POPUP_CSS).toMatch(/body\.android-mode \{[^}]*font-size: 15px/);
+    // Every size is a multiple of --text-scale now, so the accessibility text
+    // setting applies on Android too rather than being overridden here.
+    expect(POPUP_CSS).toMatch(/body\.android-mode \{[^}]*font-size: calc\(15px/);
   });
 
   it("lets the page fill the screen instead of sitting at 360px", () => {

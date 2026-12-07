@@ -384,5 +384,101 @@
   },
   "rememberSearchReset": {
     "message": "Clears on each open"
+  },
+  "settingsAccessibility": {
+    "message": "Accessibility"
+  },
+  "settingsGeneral": {
+    "message": "General"
+  },
+  "settingTextScale": {
+    "message": "Text size"
+  },
+  "textScaleNormal": {
+    "message": "Normal"
+  },
+  "textScaleLarge": {
+    "message": "Large"
+  },
+  "textScaleLargest": {
+    "message": "Largest"
+  },
+  "settingContrast": {
+    "message": "Contrast"
+  },
+  "contrastNormal": {
+    "message": "Normal"
+  },
+  "contrastHigh": {
+    "message": "High"
+  },
+  "settingMotion": {
+    "message": "Motion"
+  },
+  "motionSystem": {
+    "message": "Follow the system"
+  },
+  "motionReduced": {
+    "message": "No animation"
+  },
+  "settingFocusRings": {
+    "message": "Focus outline"
+  },
+  "focusRingsAuto": {
+    "message": "Keyboard only"
+  },
+  "focusRingsAlways": {
+    "message": "Always"
+  },
+  "replayTour": {
+    "message": "Show the tour again"
+  },
+  "tourSkip": {
+    "message": "Skip"
+  },
+  "tourBack": {
+    "message": "Back"
+  },
+  "tourNext": {
+    "message": "Next"
+  },
+  "tourDone": {
+    "message": "Done"
+  },
+  "tourA11yTitle": {
+    "message": "Start here"
+  },
+  "tourA11yText": {
+    "message": "Text size, contrast, motion and the focus outline. Set these first — everything else is easier to read afterwards."
+  },
+  "tourTabsTitle": {
+    "message": "Bookmarks and Archive"
+  },
+  "tourTabsText": {
+    "message": "Archiving hides a bookmark or a whole folder from the list and from the checks. Nothing is deleted: it moves to the Archive tab and comes back from there."
+  },
+  "tourSearchTitle": {
+    "message": "Search"
+  },
+  "tourSearchText": {
+    "message": "Searches titles, addresses and status codes — type 404 to see what is broken. Matches are highlighted."
+  },
+  "tourStatusTitle": {
+    "message": "The status code"
+  },
+  "tourStatusText": {
+    "message": "The answer the site gave. A four-letter marker instead means a Cloudflare or CAPTCHA wall answered, so a 200 there would have been a lie."
+  },
+  "tourRowTitle": {
+    "message": "What a row can do"
+  },
+  "tourRowText": {
+    "message": "Pin, mute the checks, archive, delete. The right mouse button opens the same actions plus renaming."
+  },
+  "tourSettingsTitle": {
+    "message": "Settings"
+  },
+  "tourSettingsText": {
+    "message": "How often to check, how a bookmark opens, how much of a row is shown — and the accessibility choices you just saw. The gear closes them again."
   }
 }

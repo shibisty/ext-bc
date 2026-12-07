@@ -16,6 +16,12 @@
 }
 
 html {
+  /*
+   * Every font-size in this file is written as a multiple of this. It lives on
+   * html rather than :root-as-palette because it is not a colour — the theme
+   * test holds the palette in :root and body.theme-light to the same names.
+   */
+  --text-scale: 1;
   scrollbar-width: thin;
   scrollbar-color: #3a3d45 var(--bg);
   overflow: hidden;
@@ -35,7 +41,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
   display: flex;
   flex-direction: column;
 }
@@ -75,7 +81,7 @@ body.android-mode {
   height: 100vh;
   max-height: none;
   /* Read at arm's length, not at desk distance. */
-  font-size: 15px;
+  font-size: calc(15px * var(--text-scale));
 }
 
 body.android-mode .resize-grip,
@@ -101,7 +107,7 @@ body.android-mode .settings-row {
 }
 
 body.android-mode .settings-row label {
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
   color: var(--text-muted);
 }
 
@@ -110,7 +116,7 @@ body.android-mode .settings-row select {
   flex: 1 1 auto;
   width: auto;
   max-width: none;
-  font-size: 15px;
+  font-size: calc(15px * var(--text-scale));
   padding: 8px 10px;
 }
 
@@ -126,28 +132,28 @@ body.android-mode .row {
 body.android-mode .row-btn {
   width: 34px;
   height: 34px;
-  font-size: 15px;
+  font-size: calc(15px * var(--text-scale));
 }
 
 body.android-mode .icon-btn {
   width: 38px;
   height: 34px;
-  font-size: 16px;
+  font-size: calc(16px * var(--text-scale));
 }
 
 body.android-mode .tab {
   padding: 12px 10px;
-  font-size: 14px;
+  font-size: calc(14px * var(--text-scale));
 }
 
 body.android-mode .searchbar input {
-  font-size: 15px;
+  font-size: calc(15px * var(--text-scale));
   padding: 10px 12px;
 }
 
 body.android-mode .context-menu button {
   padding: 12px 12px;
-  font-size: 15px;
+  font-size: calc(15px * var(--text-scale));
 }
 
 .header {
@@ -166,7 +172,7 @@ body.android-mode .context-menu button {
 }
 
 .title h1 {
-  font-size: 14px;
+  font-size: calc(14px * var(--text-scale));
   font-weight: 600;
   margin: 0;
   letter-spacing: 0.2px;
@@ -193,7 +199,7 @@ body.android-mode .context-menu button {
   height: 28px;
   border-radius: 8px;
   cursor: pointer;
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -237,7 +243,7 @@ body.android-mode .context-menu button {
   border-radius: 8px;
   background: transparent;
   color: var(--text-muted);
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--text-scale));
   font-weight: 600;
   cursor: pointer;
 }
@@ -258,7 +264,7 @@ body.android-mode .context-menu button {
   border-radius: 9px;
   background: var(--border);
   color: var(--text-muted);
-  font-size: 10.5px;
+  font-size: calc(10.5px * var(--text-scale));
   font-weight: 700;
 }
 
@@ -287,7 +293,7 @@ body.android-mode .context-menu button {
   border-radius: 5px;
   background: transparent;
   color: var(--text-muted);
-  font-size: 16px;
+  font-size: calc(16px * var(--text-scale));
   line-height: 1;
   display: flex;
   align-items: center;
@@ -315,7 +321,7 @@ body.android-mode .context-menu button {
   color: var(--text);
   border-radius: 8px;
   padding: 6px 10px;
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--text-scale));
   outline: none;
 }
 
@@ -329,7 +335,7 @@ body.android-mode .context-menu button {
 
 .muted {
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
 }
 
 .interval {
@@ -337,7 +343,7 @@ body.android-mode .context-menu button {
   align-items: center;
   gap: 6px;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
 }
 
 .list {
@@ -374,7 +380,7 @@ body.android-mode .context-menu button {
   color: var(--text-muted);
   text-align: center;
   padding: 30px 10px;
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
 }
 
 .section-label {
@@ -382,7 +388,7 @@ body.android-mode .context-menu button {
   align-items: center;
   gap: 6px;
   color: var(--text-muted);
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
   text-transform: uppercase;
   letter-spacing: 0.4px;
   padding: 8px 6px 2px;
@@ -401,7 +407,7 @@ body.android-mode .context-menu button {
   align-items: center;
   gap: 6px;
   padding: 6px 6px;
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--text-scale));
   color: var(--text-muted);
   font-weight: 600;
   border-radius: 6px;
@@ -418,7 +424,7 @@ body.android-mode .context-menu button {
 
 .folder > summary::before {
   content: "▸";
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
   transition: transform 0.12s ease;
   color: var(--text-muted);
 }
@@ -471,7 +477,7 @@ body.android-mode .context-menu button {
 
 .current-tag {
   flex-shrink: 0;
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
   font-weight: 700;
   color: var(--accent);
   border: 1px solid var(--accent-dim);
@@ -548,7 +554,7 @@ body.android-mode .context-menu button {
   border: 1px solid var(--border);
   background: transparent;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -614,7 +620,7 @@ body.theme-light .row-btn.delete-btn:hover {
 
 .breadcrumb {
   color: var(--text-muted);
-  font-size: 10.5px;
+  font-size: calc(10.5px * var(--text-scale));
 }
 
 /* ---------- search matches ---------- */
@@ -642,7 +648,7 @@ body.settings-open .list {
 /* The browser's own reason for an empty list, under the empty-state message. */
 .empty-detail {
   margin-top: 6px;
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
   color: var(--text-muted);
   word-break: break-word;
 }
@@ -664,7 +670,7 @@ body.settings-open .list {
   border-radius: 8px;
   background: var(--bg-elevated);
   color: var(--text);
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
   line-height: 1.35;
 }
 
@@ -680,7 +686,7 @@ body.settings-open .list {
   border-radius: 6px;
   background: var(--bg);
   color: var(--text);
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
   cursor: pointer;
 }
 
@@ -720,7 +726,7 @@ body.actions-menu-only .row-actions {
 /* ---------- archive ---------- */
 
 .row-btn.archive-btn {
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
 }
 
 summary.archived-folder {
@@ -778,7 +784,7 @@ body.resizing {
 
 .rename-title {
   margin: 0 0 10px;
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
   font-weight: 600;
 }
 
@@ -789,7 +795,7 @@ body.resizing {
   color: var(--text);
   border-radius: 8px;
   padding: 7px 10px;
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--text-scale));
 }
 
 #renameInput:focus {
@@ -809,7 +815,7 @@ body.resizing {
   border-radius: 8px;
   background: var(--accent);
   color: #10241a;
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--text-scale));
   font-weight: 600;
   padding: 6px 14px;
   cursor: pointer;
@@ -835,7 +841,7 @@ body.resizing {
 
 .context-menu .cm-title {
   padding: 6px 10px 4px;
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
   color: var(--text-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -858,7 +864,7 @@ body.resizing {
   background: transparent;
   border: none;
   color: var(--text);
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--text-scale));
   padding: 7px 10px;
   border-radius: 6px;
   cursor: pointer;
@@ -902,14 +908,14 @@ body.resizing {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--text-scale));
 }
 
 .row-url {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
   color: var(--text-muted);
 }
 
@@ -919,7 +925,7 @@ body.resizing {
   text-align: center;
   padding: 3px 6px;
   border-radius: 6px;
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
@@ -1002,7 +1008,7 @@ body.theme-light .badge.challenge {
 }
 
 .settings-title {
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
   font-weight: 600;
   margin: 0 0 2px;
 }
@@ -1015,7 +1021,7 @@ body.theme-light .badge.challenge {
 }
 
 .settings-row label {
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--text-scale));
   color: var(--text);
 }
 
@@ -1028,7 +1034,7 @@ body.theme-light .badge.challenge {
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 5px 8px;
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--text-scale));
   flex: 0 0 175px;
   width: 175px;
   max-width: 175px;
@@ -1040,7 +1046,7 @@ body.theme-light .badge.challenge {
   color: var(--text);
   border-radius: 8px;
   padding: 8px 12px;
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--text-scale));
   cursor: pointer;
   text-align: center;
 }
@@ -1239,3 +1245,198 @@ body.theme-light .btn-primary {
 [dir="rtl"] .badge {
   direction: ltr;
 }
+
+/* ---------- accessibility ---------- */
+
+/*
+ * Text size. One multiplier rather than a second set of sizes: the layout keeps
+ * its proportions, and a size added later scales without being remembered.
+ */
+body.a11y-text-large {
+  --text-scale: 1.15;
+}
+
+body.a11y-text-largest {
+  --text-scale: 1.3;
+}
+
+/*
+ * Higher contrast. The ordinary palette is tuned for comfort on a dark window;
+ * this one trades that for separation — brighter text, muted text that is still
+ * readable, and borders you can actually see.
+ */
+body.a11y-contrast {
+  --bg: #000000;
+  --bg-elevated: #15171b;
+  --border: #6e737d;
+  --text: #ffffff;
+  --text-muted: #c9ccd3;
+  --accent: #74e8a1;
+  --accent-dim: #1f6b40;
+  --danger: #ff8f8f;
+  --warn: #ffcf74;
+  --neutral: #9fb0ff;
+}
+
+body.a11y-contrast.theme-light {
+  --bg: #ffffff;
+  --bg-elevated: #ffffff;
+  --border: #4a4f58;
+  --text: #000000;
+  --text-muted: #3b4049;
+  --accent: #0b6b38;
+  --accent-dim: #a8dcc0;
+  --danger: #a11d1d;
+  --warn: #6d4700;
+  --neutral: #1f2a9c;
+}
+
+/* Thicker separators, so the borders carry their own weight at high contrast. */
+body.a11y-contrast .row,
+body.a11y-contrast .row-btn,
+body.a11y-contrast .tab,
+body.a11y-contrast .searchbar-field {
+  border-width: 2px;
+}
+
+/*
+ * A row border is transparent by default — the card stands out by its lighter
+ * background alone. In the high-contrast light theme that background is the
+ * same white as the page, so without this the rows vanished into it.
+ */
+body.a11y-contrast .row {
+  border-color: var(--border);
+}
+
+/*
+ * At the largest text the label and its control stopped fitting side by side,
+ * and labels wrapped mid-word against a select frozen at 175px. One per line,
+ * as on a phone.
+ */
+body.a11y-text-largest .settings-row {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
+body.a11y-text-largest .settings-row input[type="number"],
+body.a11y-text-largest .settings-row select {
+  flex: 1 1 auto;
+  width: auto;
+  max-width: none;
+}
+
+/*
+ * Motion. The system preference is honoured without being asked, and the
+ * setting is there for people whose system does not carry one.
+ */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+body.a11y-reduced-motion *,
+body.a11y-reduced-motion *::before,
+body.a11y-reduced-motion *::after {
+  transition: none !important;
+  animation: none !important;
+  scroll-behavior: auto !important;
+}
+
+/*
+ * Focus. Keyboard focus is always visible; "Always" draws the same outline for
+ * the mouse as well, which helps when the pointer is hard to follow.
+ */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+body.a11y-focus-always :focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* A heading inside the settings list, to group what belongs together. */
+.settings-group {
+  margin: 14px 0 2px;
+  font-size: calc(11px * var(--text-scale));
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.settings-group:first-of-type {
+  margin-top: 4px;
+}
+
+/* ---------- the first-run tour ---------- */
+
+.tour {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+}
+
+.tour[hidden] {
+  display: none;
+}
+
+/*
+ * The spotlight is a hole in a huge shadow rather than four separate panels:
+ * one element, and it cannot leave a seam between them.
+ */
+.tour-spotlight {
+  position: absolute;
+  border-radius: 10px;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.62);
+  border: 2px solid var(--accent);
+  pointer-events: none;
+  transition: all 0.18s ease;
+}
+
+.tour-box {
+  position: absolute;
+  max-width: 300px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  color: var(--text);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.tour-title {
+  margin: 0 0 6px;
+  font-size: calc(14px * var(--text-scale));
+}
+
+.tour-text {
+  margin: 0 0 12px;
+  font-size: calc(12.5px * var(--text-scale));
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.tour-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tour-actions .btn-secondary,
+.tour-actions .btn-primary {
+  padding: 5px 10px;
+  font-size: calc(12px * var(--text-scale));
+}
+
+.tour-progress {
+  margin-inline-end: auto;
+  font-size: calc(11px * var(--text-scale));
+  color: var(--text-muted);
+}
+

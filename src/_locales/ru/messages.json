@@ -384,5 +384,101 @@
   },
   "rememberSearchReset": {
     "message": "Очищается при открытии"
+  },
+  "settingsAccessibility": {
+    "message": "Доступность"
+  },
+  "settingsGeneral": {
+    "message": "Основные"
+  },
+  "settingTextScale": {
+    "message": "Размер текста"
+  },
+  "textScaleNormal": {
+    "message": "Обычный"
+  },
+  "textScaleLarge": {
+    "message": "Крупный"
+  },
+  "textScaleLargest": {
+    "message": "Самый крупный"
+  },
+  "settingContrast": {
+    "message": "Контраст"
+  },
+  "contrastNormal": {
+    "message": "Обычный"
+  },
+  "contrastHigh": {
+    "message": "Высокий"
+  },
+  "settingMotion": {
+    "message": "Анимация"
+  },
+  "motionSystem": {
+    "message": "Как в системе"
+  },
+  "motionReduced": {
+    "message": "Отключить"
+  },
+  "settingFocusRings": {
+    "message": "Обводка фокуса"
+  },
+  "focusRingsAuto": {
+    "message": "Только с клавиатуры"
+  },
+  "focusRingsAlways": {
+    "message": "Всегда"
+  },
+  "replayTour": {
+    "message": "Показать тур заново"
+  },
+  "tourSkip": {
+    "message": "Пропустить"
+  },
+  "tourBack": {
+    "message": "Назад"
+  },
+  "tourNext": {
+    "message": "Далее"
+  },
+  "tourDone": {
+    "message": "Готово"
+  },
+  "tourA11yTitle": {
+    "message": "Начните отсюда"
+  },
+  "tourA11yText": {
+    "message": "Размер текста, контраст, анимация и обводка фокуса. Настройте сначала их — остальное дальше будет читаться легче."
+  },
+  "tourTabsTitle": {
+    "message": "Закладки и архив"
+  },
+  "tourTabsText": {
+    "message": "Архив убирает закладку или целую папку из списка и из проверок. Ничего не удаляется: она уходит на вкладку «Архив» и возвращается оттуда."
+  },
+  "tourSearchTitle": {
+    "message": "Поиск"
+  },
+  "tourSearchText": {
+    "message": "Ищет по названию, адресу и коду ответа — наберите 404, чтобы увидеть битые. Совпадения подсвечиваются."
+  },
+  "tourStatusTitle": {
+    "message": "Код ответа"
+  },
+  "tourStatusText": {
+    "message": "Что ответил сайт. Если вместо кода четыре буквы — ответил Cloudflare или капча, и 200 в этом месте был бы неправдой."
+  },
+  "tourRowTitle": {
+    "message": "Что умеет строка"
+  },
+  "tourRowText": {
+    "message": "Закрепить, отключить проверку, в архив, удалить. Правая кнопка мыши открывает то же самое плюс переименование."
+  },
+  "tourSettingsTitle": {
+    "message": "Настройки"
+  },
+  "tourSettingsText": {
+    "message": "Как часто проверять, как открывать закладку, сколько показывать в строке — и настройки доступности, которые вы только что видели. Шестерёнка их же и закрывает."
   }
 }

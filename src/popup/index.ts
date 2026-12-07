@@ -19,6 +19,7 @@ import { registerKeyboardShortcuts } from "./shortcuts";
 import { openSidePanelFromPopup } from "./side-panel";
 import { focusSearch, registerSearchHandlers, restoreSearch } from "./search";
 import { initTabs } from "./tabs";
+import { registerTourHandlers, startTourOnFirstRun } from "./tour";
 import {
   applyCredentials,
   applyPreferences,
@@ -193,6 +194,7 @@ async function init(): Promise<void> {
   registerToolbarHandlers();
   registerKeyboardShortcuts();
   registerStorageSync();
+  registerTourHandlers();
 
   renderSkeleton(SKELETON_ROWS);
   focusSearch();
@@ -201,6 +203,10 @@ async function init(): Promise<void> {
   watchViewport();
   await Promise.all([loadCollapsedFolders(), loadCurrentTabInfo(), loadWindowId()]);
   await refresh();
+
+  // Last, and only after the list is on screen: the tour points at real rows,
+  // and the first step opens the accessibility settings.
+  await startTourOnFirstRun();
 }
 
 void init();
