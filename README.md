@@ -4,6 +4,54 @@
 
 A browser extension that checks your bookmarks one by one and displays the HTTP response status code (200, 404, 500, etc.) next to each bookmark.
 
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/screenshots/list.png" alt="The bookmark list with a status code beside every bookmark" width="320">
+      <br><b>The list.</b> Every bookmark carries the code the site answered with.
+      Pinned bookmarks sit on top and are checked first; folders keep the shape
+      they have in the browser. <code>ERR</code> is a network failure,
+      <code>TIME</code> a timeout, and <code>CLDF</code> says Cloudflare
+      answered — so the 200 underneath it would have been a lie.
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/screenshots/search.png" alt="Searching by title and address, with the matches highlighted" width="320">
+      <br><b>Search.</b> Titles, addresses and status codes at once, with the
+      matching text highlighted in place and the folder path shown under each
+      hit. Type <code>404</code> to list everything that is broken.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/screenshots/archive.png" alt="The Archive tab holding one archived bookmark" width="320">
+      <br><b>Archive.</b> Bookmarks and whole folders can be moved out of the
+      list and out of the check queue without being deleted — the real bookmark
+      stays where it is, and the ↩ button brings it back.
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/screenshots/context-menu.png" alt="The per-bookmark context menu" width="320">
+      <br><b>Every row, in one menu.</b> Check this one now, open it, rename it
+      (the browser's own bookmark is renamed), pin it, mute its checks,
+      archive it, delete it.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/screenshots/settings-accessibility.png" alt="The settings screen, accessibility group first" width="320">
+      <br><b>Settings.</b> Accessibility first, then how often to check, how a
+      bookmark opens, how much of a row is shown, and whether checks are made as
+      a signed-in user.
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/screenshots/list-light.png" alt="The same list in the light theme" width="320">
+      <br><b>Light theme.</b> Both themes are first-class — a test parses the
+      stylesheet and fails if a colour is given for one theme and not the other.
+    </td>
+  </tr>
+</table>
+
 ## Repository Structure
 
 ```text
@@ -44,6 +92,9 @@ repo/
 │   │   └── popup.css
 │   ├── icons/
 │   └── _locales/
+├── docs/
+│   └── screenshots/      # the images in this file, captured from the loaded
+│                         # extension in Chromium at 360px, the popup width
 ├── scripts/
 │   ├── build.mjs          # the whole build (replaces build.sh/build.bat/firefox.py)
 │   └── manifest.mjs       # both manifests from one definition
@@ -87,6 +138,11 @@ every time, and turning it off also drops whatever query was already stored. A �
 in titles, URLs and status codes alike — is highlighted in place. The highlight
 is built as DOM nodes rather than through `innerHTML`, so a bookmark title can
 contain anything at all.
+
+<p><img src="docs/screenshots/search-code.png" alt="Searching for 404 finds the broken bookmark by its status code" width="320"></p>
+
+<i>Searching by status code: <code>404</code> finds what is broken, wherever it
+lives.</i>
 
 ### Archive
 
@@ -140,6 +196,10 @@ keeps its proportions, and a size added later scales without anyone having to
 remember to handle it. At the largest setting the settings rows stack, label
 over control, because a label and a 175px select stop fitting side by side.
 
+<p><img src="docs/screenshots/accessibility-high-contrast.png" alt="The list at the largest text size with the high-contrast palette" width="320"></p>
+
+<i>The largest text size with the high-contrast palette.</i>
+
 High contrast swaps the palette for one tuned for separation rather than
 comfort, in both themes, and gives rows, tabs and buttons a 2px border — in the
 light high-contrast palette the card background is the same white as the page,
@@ -157,6 +217,10 @@ accessibility group and walks six steps: the accessibility choices, the
 Bookmarks/Archive tabs, the search box, the status badge (and what a four-letter
 marker means), the row buttons, and the gear. Later steps close the settings and
 point at the real list.
+
+<p><img src="docs/screenshots/tour-accessibility.png" alt="The first tour step, on the accessibility settings" width="320"> <img src="docs/screenshots/tour-status.png" alt="A tour step explaining the status badge" width="320"></p>
+
+<i>Step 1 of 6, and the step that explains the badge.</i>
 
 A spotlight cuts a hole in a full-window shadow — one element, so there is no
 seam to misalign — and the text box goes below what it describes, or above it
